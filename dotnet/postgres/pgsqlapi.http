@@ -1,0 +1,138 @@
+@baseUrl = localhost:8080
+
+### Get imanapi open no auth
+GET http://{{baseUrl}}/
+Content-Type: application/json
+
+### Get a random vendor
+GET http://{{baseUrl}}/randomvendor
+Content-Type: application/json
+
+### Get a random product
+GET http://{{baseUrl}}/randomprod
+Content-Type: application/json
+
+### Get a random product
+GET http://{{baseUrl}}/randomvendorprod
+Content-Type: application/json
+
+### Get search product
+GET http://{{baseUrl}}/searchprod/Awesome Cotton Sausages
+Content-Type: application/json
+
+### Get search product
+GET http://{{baseUrl}}/searchprod/*Cotton*
+Content-Type: application/json
+
+### Get product by id
+GET http://{{baseUrl}}/product/4115286
+Content-Type: application/json
+
+### Insert new vendor
+Post http://{{baseUrl}}/vendor HTTP/1.1
+content-type: application/json
+
+{
+  "name": "Kåre Knall",
+  "address": "Langhaugen 12",
+  "postal_Code": "5025",
+  "postal_Address": "Landås"
+}
+
+
+
+### Insert new product
+Post http://{{baseUrl}}/product HTTP/1.1
+content-type: application/json
+
+{
+  "product_name": "Ballongdyr",
+  "price": 24,
+  "vendor_id": 40103
+}
+
+### Update product
+Put http://{{baseUrl}}/product/6000003 HTTP/1.1
+content-type: application/json
+
+{
+  "id": 6000001,
+  "product_name": "Trylleballonger",
+  "price": 24,
+  "vendor_id": 40103
+}
+
+### Delete a product
+DELETE http://{{baseUrl}}/product/6000001 HTTP/1.1
+Content-Type: application/json
+
+### Insert new Vendor
+Post http://{{baseUrl}}/vendor HTTP/1.1
+content-type: application/json
+
+{
+    "name":"New Vendor Corp",
+    "address":"123 Main St",
+    "postal_code":"12345",
+    "postal_address":"New York"
+}
+
+### Update the new Vendor
+Put http://{{baseUrl}}/vendor/1100001 HTTP/1.1
+content-type: application/json
+
+{
+    "name":"ACME New York",
+    "address":"123 Main St",
+    "postal_code":"12345",
+    "postal_address":"New York"
+}
+
+
+
+
+
+
+### Get employee
+GET http://{{baseUrl}}/employees/12000
+Content-Type: application/json
+
+### Get employee
+GET http://{{baseUrl}}/employees_random
+Content-Type: application/json
+
+### Get employee
+GET http://{{baseUrl}}/employees/byid/2001
+Content-Type: application/json
+
+### Post new employee
+POST http://{{baseUrl}}/employees HTTP/1.1
+content-type: application/json
+
+{
+    "etternavn": "Knall",
+    "fornavn": "Kåre"
+}
+
+### Update new employee
+PUT http://{{baseUrl}}/employees HTTP/1.1
+content-type: application/json
+
+{
+    "id":2001,
+    "etternavn": "Knall",
+    "fornavn": "Kåre",
+    "gatenavn": "Birkebeinergaten",
+    "husnummer": "1",
+    "postnummer": "5025",
+    "poststed": "Bergen"
+}
+
+### Update new employee
+DELETE http://{{baseUrl}}/employees HTTP/1.1
+content-type: application/json
+
+{
+    "id":2001    
+}
+

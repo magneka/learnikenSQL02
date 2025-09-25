@@ -1,0 +1,58 @@
+@baseUrl = localhost:8080
+
+### Get imanapi open no auth
+GET http://{{baseUrl}}/
+Content-Type: application/json
+
+### Get a random vendor
+GET http://{{baseUrl}}/vendor/random
+Content-Type: application/json
+
+### Search vendor
+GET http://{{baseUrl}}/vendor/search/Nikolaus and Sons
+Content-Type: application/json
+
+### Search Vendor
+GET http://{{baseUrl}}/vendor/search/*
+Content-Type: application/json
+
+### Search Vendor
+GET http://{{baseUrl}}/vendor/search/*group*
+Content-Type: application/json
+
+### Get vendor by id
+GET http://{{baseUrl}}/vendor/92376
+Content-Type: application/json
+
+### Insert new vendor
+Post http://{{baseUrl}}/vendor HTTP/1.1
+content-type: application/json
+
+{
+  "name": "Kåre Knall",
+  "address": "Langhaugen 12",
+  "postal_Code": "5025",
+  "postal_Address": "Landås"
+}
+
+### Insert new Vendor
+Post http://{{baseUrl}}/vendor HTTP/1.1
+content-type: application/json
+
+{
+    "name":"Sotra Video og Temperens",
+    "address":"",
+    "postal_code":"",
+    "postal_address":""
+}
+
+### Update the new Vendor
+Put http://{{baseUrl}}/vendor/1100003 HTTP/1.1
+content-type: application/json
+
+{
+    "name":"Sotra Video og Temperensutleie",
+    "address":"",
+    "postal_code":"12345",
+    "postal_address":"Straume"
+}

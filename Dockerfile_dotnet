@@ -1,0 +1,4 @@
+FROM mcr.microsoft.com/dotnet/nightly/sdk:10.0.100-rc.1
+
+RUN apt-get update 
+RUN apt-get install -y curl wrk

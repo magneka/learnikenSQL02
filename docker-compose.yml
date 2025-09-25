@@ -1,0 +1,55 @@
+name: example-mssql
+
+services:
+
+  dotnet10:
+    # Specify the image to start the container from
+    build:
+      context: .
+      dockerfile: Dockerfile_dotnet
+    container_name: dotnet10
+    tty: true
+
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    # Mount host directories to container directories
+    volumes:
+      - ./dotnet:/dotnet
+
+
+  sqlserver:
+    container_name: sqlserver
+    image: mcr.microsoft.com/mssql/server:2022-latest    
+    env_file:
+      - .env.mssql.development
+    ports:
+      - "1433:1433"
+    volumes:
+      - data:/var/opt/mssql:rw    
+
+
+  postgres:
+    container_name: postgres
+    image: postgres:17.5
+    restart: always
+    environment: 
+      # logg på dabase (ikke fyll ut), u/pw postgres/postgres merk endring av port
+      - POSTGRES_USER=LearnikenUser
+      - POSTGRES_PASSWORD=LearnikenUserPassword25!
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"
+    ports:
+      - '5438:5432'
+    volumes:
+      - postgres-learnikendata:/container/pathdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready"]
+      interval: 1s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  data:
+  postgres-learnikendata:

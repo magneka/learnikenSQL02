@@ -1,0 +1,30 @@
+1. Vise row level security
+   Oppgave kjør som for å sjekke om det fungerer
+
+2. Bulk insert postgres
+   Snakk om Faker/Bogus
+   Vis hjemmesiden
+   snakk om lambda for å generere objekter
+   SNakk om locale
+2a. Vis pgBulkinsert
+   Vis foilene
+   La folk kjøre med ulike antall rader
+   Snakk om med og uten indexer
+2b. Fullfør pgBulkinsert2
+   Master detail Vendor -< Produkt
+   1) Lage regler for begge tabellene
+   2) Sett opp rows/Rules for Vendor og product.
+   3) Merk SQL statement for copy vendor data
+   3) Merk at vi setter opp random for vendorid!
+   4) Begynn med et lavt antall rader, og øk på
+   5) Hvilke tider får du?
+   
+3. Bulk insert mssql
+  Så ser vi på tilsvarende for MSSQL
+3a. Skru på parametre batch og totalt antall, endres tiden?
+
+4. Dapper
+4.a. Se på injection, dvs sql injection mssql
+4a. Minimal Api med Dapper
+4b. Index på tabell
+4c. Gir det noen forskjell i ytelse

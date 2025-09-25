@@ -1,0 +1,32 @@
+{
+    "version": "0.2.0",
+    "configurations": [        
+        {
+            "name": "Debug .NET",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build",
+            "program": "${workspaceFolder}/${relativeFileDirname}/bin/Debug/net10.0/${fileBasenameNoExtension}.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/${relativeFileDirname}",
+            "console": "integratedTerminal",
+            "stopAtEntry": false
+        },
+        {
+            "name": "Debug API",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build",
+            "program": "${workspaceFolder}/${relativeFileDirname}/bin/Debug/net10.0/${fileBasenameNoExtension}.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/${relativeFileDirname}",
+            "console": "integratedTerminal",
+            "stopAtEntry": false,
+            "serverReadyAction": {
+                "action": "openExternally",
+                "pattern": "\\bNow listening on:\\s+(https?://127\\.0\\.0\\.1:\\d+)",
+                "uriFormat": "https://localhost:%s/" // Adjust to your API's base URL and Swagger path
+            },
+        }    
+    ]
+}
